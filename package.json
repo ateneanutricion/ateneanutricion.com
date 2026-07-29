@@ -1,36 +1,48 @@
 {
   "name": "ateneanutricion.com",
-  "type": "module",
+  "version": "2.0.0-alpha.0",
   "private": true,
+  "description": "Atenea Nutrición website",
+  "author": {
+    "name": "Amaury Tobias",
+    "email": "amaury.tobiasqr@gmail.com"
+  },
+  "type": "module",
   "scripts": {
-    "build": "nuxt build",
+    "build": "bash -lc 'if [[ -z \"${WORKERS_CI_BRANCH:-}\" || \"$WORKERS_CI_BRANCH\" == \"main\" ]]; then pnpm run build:production; else pnpm run build:preview; fi'",
+    "build:production": "NODE_OPTIONS=--max-old-space-size=4096 nuxt build",
+    "build:preview": "NODE_OPTIONS=--max-old-space-size=4096 nuxt build --envName preview",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
   },
   "dependencies": {
-    "@nuxt/image": "1.4.0"
+    "@number-flow/vue": "0.5.2",
+    "@nuxt/ui": "4.10.0",
+    "@nuxtjs/i18n": "10.5.0",
+    "motion-v": "2.3.0",
+    "nuxt": "4.5.1",
+    "vue": "3.5.40",
+    "vue-router": "5.2.0"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "2.16.0",
+    "@iconify-json/lucide": "1.2.120",
     "@iconify-json/mdi": "1.1.66",
     "@iconify-json/ph": "1.1.12",
-    "@unocss/eslint-config": "0.59.4",
-    "@unocss/nuxt": "0.59.4",
-    "@vueuse/core": "10.9.0",
-    "@vueuse/nuxt": "10.9.0",
-    "eslint": "8.57.0",
-    "lint-staged": "^15.2.2",
-    "nuxt": "3.11.2",
-    "simple-git-hooks": "^2.11.1"
+    "@vueuse/nuxt": "14.3.0",
+    "oxfmt": "0.61.0",
+    "oxlint": "1.76.0",
+    "oxlint-tsgolint": "7.0.2001",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3"
   },
-  "simple-git-hooks": {
-    "pre-commit": "pnpm lint-staged"
+  "engines": {
+    "node": "24"
   },
-  "lint-staged": {
-    "*": "eslint --fix"
-  }
+  "packageManager": "pnpm@11.17.0+sha512.cca3cea332ad254bb84145f966d19f4879615210346fc92c79a047f23a0d7b3cca3c3792f0076ba1f1831d277efbcf0a9119b31a9a60eca7fb3d6231f331ef72"
 }
