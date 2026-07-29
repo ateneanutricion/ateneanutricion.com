@@ -9,7 +9,8 @@ export default defineNuxtConfig({
     watcher: 'builder',
   },
   routeRules: {
-    '/': { /*  appLayout: "default", */ prerender: true },
+    '/': { prerender: true },
+    '/nutricion': { prerender: true },
   },
   modules: ['@nuxt/ui', '@nuxtjs/i18n', '@vueuse/nuxt', 'motion-v/nuxt'],
   i18n: {
