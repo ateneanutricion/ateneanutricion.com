@@ -22,9 +22,11 @@ const testimonials: Testimonial[] = [
 </script>
 
 <template>
-  <section class="border-y-2 border-neutral-900 px-6 py-24 dark:border-neutral-700 sm:px-12 lg:px-16">
+  <section
+    class="border-y-2 border-neutral-900 px-6 py-24 sm:px-12 lg:px-16 dark:border-neutral-700"
+  >
     <div class="mx-auto max-w-6xl">
-      <span class="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500">
+      <span class="font-mono text-xs tracking-[0.2em] text-neutral-500 uppercase">
         {{ t('eyebrow') }}
       </span>
 
@@ -36,7 +38,7 @@ const testimonials: Testimonial[] = [
         <blockquote
           v-for="tItem in testimonials"
           :key="tItem.author"
-          class="border-l-4 border-primary-500 pl-6"
+          class="border-primary-500 border-l-4 pl-6"
         >
           <p class="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
             "{{ tItem.quote }}"
@@ -46,7 +48,7 @@ const testimonials: Testimonial[] = [
             <span class="text-sm font-bold">
               {{ tItem.author }}
             </span>
-            <span class="ml-2 font-mono text-[10px] tracking-[0.15em] uppercase text-neutral-500">
+            <span class="ml-2 font-mono text-[10px] tracking-[0.15em] text-neutral-500 uppercase">
               {{ tItem.role }}
             </span>
           </footer>

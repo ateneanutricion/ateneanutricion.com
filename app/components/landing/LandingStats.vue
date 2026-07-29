@@ -15,7 +15,9 @@ const stats: Stat[] = [
 </script>
 
 <template>
-  <section class="border-y-2 border-neutral-900 bg-neutral-900 px-6 py-20 dark:border-neutral-700 sm:px-12 lg:px-16">
+  <section
+    class="border-y-2 border-neutral-900 bg-neutral-900 px-6 py-20 sm:px-12 lg:px-16 dark:border-neutral-700"
+  >
     <div class="mx-auto max-w-6xl">
       <div class="grid gap-12 sm:grid-cols-4">
         <div
@@ -26,7 +28,7 @@ const stats: Stat[] = [
           <span class="font-mono text-5xl font-black tracking-tighter text-white sm:text-6xl">
             {{ stat.value }}
           </span>
-          <p class="mt-2 text-xs tracking-[0.15em] uppercase text-neutral-400">
+          <p class="mt-2 text-xs tracking-[0.15em] text-neutral-400 uppercase">
             {{ stat.label }}
           </p>
         </div>
