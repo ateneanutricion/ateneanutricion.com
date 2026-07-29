@@ -1,7 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-06-16',
   devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
   experimental: {
     typedPages: true,
     viteEnvironmentApi: true,
@@ -13,6 +12,8 @@ export default defineNuxtConfig({
     '/nutricion': { prerender: true },
   },
   modules: ['@nuxt/ui', '@nuxtjs/i18n', '@vueuse/nuxt', 'motion-v/nuxt'],
+  css: ['~/assets/css/main.css'],
+  icon: { clientBundle: { scan: true } },
   i18n: {
     defaultLocale: 'es',
     strategy: 'no_prefix',
@@ -26,7 +27,6 @@ export default defineNuxtConfig({
   vite: {
     css: { transformer: 'lightningcss' },
   },
-  typescript: { tsConfig: { compilerOptions: { noUnusedLocals: true } } },
   nitro: {
     cloudflare: {
       wrangler: {
