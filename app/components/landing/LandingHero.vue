@@ -45,7 +45,6 @@ function enterMotion(delay: number = 0) {
       >
         <UButton
           :label="t('cta.secondary')"
-          to="/nosotros"
           size="lg"
           color="neutral"
           variant="solid"

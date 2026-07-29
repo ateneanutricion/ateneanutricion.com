@@ -11,12 +11,12 @@ const services: Service[] = [
   {
     title: t('service_1_title'),
     description: t('service_1_desc'),
-    href: '/nutricion',
+    href: '#nutricion', // TODO: Update this href when the Nutrition section is implemented
   },
   {
     title: t('service_2_title'),
     description: t('service_2_desc'),
-    href: '/epigenetica',
+    href: '#epigenetica', // TODO: Update this href when the Epigenetics section is implemented
   },
   {
     title: t('service_3_title'),

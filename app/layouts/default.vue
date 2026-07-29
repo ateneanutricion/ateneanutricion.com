@@ -40,8 +40,8 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
       color="neutral"
       :items="[
         { label: t('navigation.nutrition'), to: '/nutricion' },
-        { label: t('navigation.epigenetics'), to: '/epigenetica' },
-        { label: t('navigation.team'), to: '/nosotros' },
+        // { label: t('navigation.epigenetics'), to: '/epigenetica' },
+        // { label: t('navigation.team'), to: '/nosotros' },
       ]"
     />
 
@@ -106,8 +106,8 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
         color="neutral"
         :items="[
           { label: t('navigation.nutrition'), to: '/nutricion' },
-          { label: t('navigation.epigenetics'), to: '/epigenetica' },
-          { label: t('navigation.team'), to: '/nosotros' },
+          // { label: t('navigation.epigenetics'), to: '/epigenetica' },
+          // { label: t('navigation.team'), to: '/nosotros' },
         ]"
         orientation="vertical"
       />
@@ -135,8 +135,8 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
       <UButton
         v-for="link in [
           { label: t('navigation.nutrition'), to: '/nutricion' },
-          { label: t('navigation.epigenetics'), to: '/epigenetica' },
-          { label: t('navigation.team'), to: '/nosotros' },
+          // { label: t('navigation.epigenetics'), to: '/epigenetica' },
+          // { label: t('navigation.team'), to: '/nosotros' },
           {
             label: 'Instagram',
             to: 'https://www.instagram.com/ateneanutricion/',

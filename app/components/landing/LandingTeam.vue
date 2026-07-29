@@ -26,7 +26,6 @@ const { t } = useI18n({ useScope: 'local' })
         </div>
 
         <UButton
-          to="/nosotros"
           :label="t('cta')"
           color="primary"
           size="lg"
