@@ -8,17 +8,17 @@ Deployment: Cloudflare (Nitro preset via `nuxt.config.ts`).
 
 ## Commands
 
-| Command | Purpose |
-|---|---|
-| `pnpm dev` | Dev server on `localhost:3000` |
-| `pnpm build` | CI-aware: builds production on `main` branch, preview otherwise |
-| `pnpm build:production` | `NODE_OPTIONS=--max-old-space-size=4096 nuxt build` |
-| `pnpm build:preview` | `NODE_OPTIONS=--max-old-space-size=4096 nuxt build --envName preview` |
-| `pnpm generate` | Static generation |
-| `pnpm preview` | Preview production build |
-| `pnpm fmt` / `pnpm fmt:check` | Format with oxfmt |
-| `pnpm lint` / `pnpm lint:fix` | Lint with oxlint |
-| `pnpm postinstall` | Runs `nuxt prepare` (generates `.nuxt/` types) – run after any install |
+| Command                       | Purpose                                                                |
+| ----------------------------- | ---------------------------------------------------------------------- |
+| `pnpm dev`                    | Dev server on `localhost:3000`                                         |
+| `pnpm build`                  | CI-aware: builds production on `main` branch, preview otherwise        |
+| `pnpm build:production`       | `NODE_OPTIONS=--max-old-space-size=4096 nuxt build`                    |
+| `pnpm build:preview`          | `NODE_OPTIONS=--max-old-space-size=4096 nuxt build --envName preview`  |
+| `pnpm generate`               | Static generation                                                      |
+| `pnpm preview`                | Preview production build                                               |
+| `pnpm fmt` / `pnpm fmt:check` | Format with oxfmt                                                      |
+| `pnpm lint` / `pnpm lint:fix` | Lint with oxlint                                                       |
+| `pnpm postinstall`            | Runs `nuxt prepare` (generates `.nuxt/` types) – run after any install |
 
 CI runs `pnpm fmt:check && pnpm lint` on every push.
 
@@ -38,18 +38,19 @@ app/
 ├── app.config.ts        ← UI theme colors: primary=teal, neutral=olive
 ├── error.vue
 ├── layouts/
-│   ├── default.vue      ← UHeader + UMain + UFooter (all pages default)
-│   └── clear.vue        ← Simpler layout, used by nutricion & nosotros pages
+│   └── default.vue      ← UHeader + UMain + UFooter (all pages default)
 ├── pages/
 │   ├── index.vue        ← Landing
-│   ├── nutricion.vue    ← layout: 'clear'
-│   ├── epigenetica.vue  ← default layout, uses useScrollReveal()
-│   └── nosotros.vue     ← layout: 'clear', uses useScrollReveal()
+│   ├── nutricion.vue    ← default layout
+│   ├── epigenetica.vue  ← default layout
+│   └── nosotros.vue     ← default layout
 ├── components/
 │   ├── AppLogo.vue
-│   ├── HeroHeader.vue   ← Shared hero for subpages
 │   ├── *Card.vue etc.
 │   └── landing/         ← 9 section components for index.vue
+│   └── nutricion/       ← 9 section components for nutricion.vue
+│   └── epigenetica/     ← 9 section components for epigenetica.vue
+│   └── nosotros/        ← 9 section components for nosotros.vue
 ├── assets/
 │   ├── css/main.css     ← Tailwind + @nuxt/ui + custom fonts
 │   └── images/          ← Per-page image dirs
@@ -70,8 +71,8 @@ app/
 
 - **TypeScript 6** — Nuxt 4 generates tsconfig into `.nuxt/`. After `pnpm install`, run `pnpm postinstall` (or `nuxt prepare`) for types to resolve.
 - **CSS**: TailwindCSS 4 with `@theme` at-rules (no `tailwind.config.js`). Styling via Nuxt UI `ui` prop overrides.
-- **Icons**: Lucide, Material Design Icons, Phosphor via `@iconify-json/*` — use `i-{collection}:{name}` classes.
-- **Animations**: `motion-v` (not `framer-motion` or Vue Motion). Also `useScrollReveal()` from VueUse.
+- **Icons**: Lucide, Simple Icons via `@iconify-json/*` — use `i-{collection}:{name}` classes.
+- **Animations**: `motion-v` (not `framer-motion` or Vue Motion).
 - **Color mode**: `useColorMode()` toggles dark/light.
 - **WhatsApp CTA**: Multiple pages link to `wa.me/5214443159190`.
 - **Custom fonts**: `Cabinet Grotesk` (display) and `JetBrains Mono` (mono) — loaded externally (no `@fontsource`).
