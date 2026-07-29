@@ -1,48 +1,78 @@
-# Atenea Nutrición — AGENTS.md
+# AGENTS.md — ateneanutricion.com
 
-## Quick start
+## Stack
 
-```sh
-pnpm install     # runs `nuxt prepare` via postinstall (generates .nuxt/ types)
-pnpm dev         # nuxt dev
-pnpm lint        # oxlint (replaces ESLint)
-pnpm lint:fix    # oxlint --fix
-pnpm fmt         # oxfmt (replaces Prettier) — formats CSS, TS, Vue, JSON, YAML
-pnpm fmt:check   # oxfmt --check
-pnpm build       # branch-aware: production or preview build
+Nuxt 4 + Vue 3 + Nuxt UI 4 + TailwindCSS 4 + TypeScript 6.  
+Package manager: **pnpm** (v11.17). Node: 24.  
+Deployment: Cloudflare (Nitro preset via `nuxt.config.ts`).
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | Dev server on `localhost:3000` |
+| `pnpm build` | CI-aware: builds production on `main` branch, preview otherwise |
+| `pnpm build:production` | `NODE_OPTIONS=--max-old-space-size=4096 nuxt build` |
+| `pnpm build:preview` | `NODE_OPTIONS=--max-old-space-size=4096 nuxt build --envName preview` |
+| `pnpm generate` | Static generation |
+| `pnpm preview` | Preview production build |
+| `pnpm fmt` / `pnpm fmt:check` | Format with oxfmt |
+| `pnpm lint` / `pnpm lint:fix` | Lint with oxlint |
+| `pnpm postinstall` | Runs `nuxt prepare` (generates `.nuxt/` types) – run after any install |
+
+CI runs `pnpm fmt:check && pnpm lint` on every push.
+
+## Code style
+
+- **No semicolons**, single quotes, trailing comma in objects/arrays (oxfmt enforced)
+- **oxlint rules** (type-aware): `no-console` = warn, `consistent-type-imports` = error
+- **TypeScript 6** — use `import type` for type-only imports
+- **Vue**: `<script setup lang="ts">`, Composition API, `<i18n lang="yaml">` blocks for translations
+- Components use `interface Props` / `defineProps<Props>()`
+
+## Architecture
+
+```
+app/
+├── app.vue              ← Root: UApp + NuxtLayout + NuxtPage
+├── app.config.ts        ← UI theme colors: primary=teal, neutral=olive
+├── error.vue
+├── layouts/
+│   ├── default.vue      ← UHeader + UMain + UFooter (all pages default)
+│   └── clear.vue        ← Simpler layout, used by nutricion & nosotros pages
+├── pages/
+│   ├── index.vue        ← Landing
+│   ├── nutricion.vue    ← layout: 'clear'
+│   ├── epigenetica.vue  ← default layout, uses useScrollReveal()
+│   └── nosotros.vue     ← layout: 'clear', uses useScrollReveal()
+├── components/
+│   ├── AppLogo.vue
+│   ├── HeroHeader.vue   ← Shared hero for subpages
+│   ├── *Card.vue etc.
+│   └── landing/         ← 9 section components for index.vue
+├── assets/
+│   ├── css/main.css     ← Tailwind + @nuxt/ui + custom fonts
+│   └── images/          ← Per-page image dirs
+└── public/
+    ├── robots.txt
+    ├── sitemap.txt
+    └── og-images/       ← OG images per page
 ```
 
-**No test framework installed — no test commands exist.**  
-**No typecheck command (`vue-tsc` / `nuxt typecheck`) configured — CI only runs `fmt:check` + `lint`.**
+## i18n
 
-## Framework & toolchain quirks
+- Module `@nuxtjs/i18n` with `strategy: 'no_prefix'` — no locale in URL path
+- Default locale: `es`, also `en`. Browser language detection disabled.
+- Translations live in `<i18n lang="yaml">` blocks inside each `.vue` file (local scope)
+- `useLocaleHead()` in `app.vue` for html attrs
 
-- **Nuxt 4** — source lives in `app/` (not root-level `pages/`). `nuxt.config.ts` has `compatibilityDate: '2026-06-16'`.
-- **i18n** (`@nuxtjs/i18n` v10): strategy `no_prefix` (no URL locale prefix, detect by domain). Default: `es`. All translations are **inline `<i18n lang="yaml">` blocks** in SFCs — no separate locale files.
-- **Color scheme**: `neutral: 'olive'`, `primary: 'fuchsia'` (set in `app/app.config.ts`). `--ui-radius: 0rem` (fully squared).
-- **`AppLogo.vue`** is a placeholder using `i-simple-icons:vercel` — needs replacement with the real logo.
-- **Node 24**, **TypeScript 6.0.3**, **pnpm 11.17.0** — bleeding-edge toolchain.
-- **Deploy target**: Cloudflare Workers (nitro preset). Preview builds via `--envName preview`.
+## Noteworthy
 
-## Lint / format rules (oxlint + oxfmt)
-
-These will fail CI if violated:
-
-- No semicolons, single quotes, always arrow parens
-- `oxfmt --sortImports` + `--sortTailwindcss` (imports and Tailwind classes auto-sorted)
-- `singleAttributePerLine: true` (one attribute per line in templates)
-- `no-console: warn`, `typescript/consistent-type-imports: error`
-- Oxlint is type-aware (`"type": true` in `.oxlintrc.json`)
-
-## Architecture notes
-
-- **Design system**: `app/components/Lotus/` — deprecated `Button`, `Card`, `Content`, `Footer`, `Hero`, `Link`, `Navbar`, `Page`, `ProfileCard`. Prefer Nuxt UI over deprecated `Lotus` components.
-- **Layouts**: `default` (UHeader + UMain + UFooter) vs `clear` (LotusNavbar + slot + LotusFooter). Pages using `clear`: `nutricion.vue`, `nosotros.vue`..
-- **All components use** `<script setup lang="ts">` + typed `defineProps<Props>()`.
-- **SEO**: `useSeoMeta()` / `useHead()` per page. OG images in `/public/og-images/`. JSON-LD on index page.
-- **Icons**: `@iconify-json/lucide`, `@iconify-json/mdi`, `@iconify-json/ph` — use `i-` prefix classes.
-- **Only page using `default` layout with footer nav**: `index.vue`, `epigenetica.vue`.
-
-## CI pipeline
-
-Runs on every push: `pnpm install → pnpm fmt:check → pnpm lint`. No build, no typecheck, no tests.
+- **TypeScript 6** — Nuxt 4 generates tsconfig into `.nuxt/`. After `pnpm install`, run `pnpm postinstall` (or `nuxt prepare`) for types to resolve.
+- **CSS**: TailwindCSS 4 with `@theme` at-rules (no `tailwind.config.js`). Styling via Nuxt UI `ui` prop overrides.
+- **Icons**: Lucide, Material Design Icons, Phosphor via `@iconify-json/*` — use `i-{collection}:{name}` classes.
+- **Animations**: `motion-v` (not `framer-motion` or Vue Motion). Also `useScrollReveal()` from VueUse.
+- **Color mode**: `useColorMode()` toggles dark/light.
+- **WhatsApp CTA**: Multiple pages link to `wa.me/5214443159190`.
+- **Custom fonts**: `Cabinet Grotesk` (display) and `JetBrains Mono` (mono) — loaded externally (no `@fontsource`).
+- **Build artifacts**: `.output/`, `.nuxt/`, `.cache/` are gitignored.
