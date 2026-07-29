@@ -7,6 +7,10 @@ export default defineNuxtConfig({
     normalizePageNames: true,
     watcher: 'builder',
   },
+  routeRules: {
+    '/': { prerender: true },
+    '/nutricion': { prerender: true },
+  },
   modules: ['@nuxt/ui', '@nuxtjs/i18n', '@vueuse/nuxt', 'motion-v/nuxt'],
   css: ['~/assets/css/main.css'],
   icon: { clientBundle: { scan: true } },
