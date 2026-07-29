@@ -53,7 +53,7 @@ function enterMotion(delay: number = 0) {
 
         <UButton
           :label="t('cta.primary')"
-          icon="i-ph:whatsapp-logo"
+          icon="i-simple-icons:whatsapp"
           size="lg"
           target="_blank"
           color="primary"

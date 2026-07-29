@@ -10,27 +10,27 @@ interface Area {
 const areas: Area[] = [
   {
     title: t('area_1_title'),
-    icon: 'i-ph:heartbeat',
+    icon: 'i-lucide:heart-pulse',
     content: t('area_1_desc'),
   },
   {
     title: t('area_2_title'),
-    icon: 'i-mdi:reminder',
+    icon: 'i-lucide:notepad-text',
     content: t('area_2_desc'),
   },
   {
     title: t('area_3_title'),
-    icon: 'i-ph:brain-duotone',
+    icon: 'i-lucide:brain',
     content: t('area_3_desc'),
   },
   {
     title: t('area_4_title'),
-    icon: 'i-mdi:head-heart-outline',
+    icon: 'i-lucide:brain-circuit',
     content: t('area_4_desc'),
   },
   {
     title: t('area_5_title'),
-    icon: 'i-ph:spiral-fill',
+    icon: 'i-lucide:house-heart',
     content: t('area_5_desc'),
   },
 ]

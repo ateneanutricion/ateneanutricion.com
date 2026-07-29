@@ -30,7 +30,7 @@ const { t } = useI18n({ useScope: 'local' })
           :label="t('cta')"
           color="primary"
           size="lg"
-          trailing-icon="i-ph:arrow-right"
+          trailing-icon="i-lucide:arrow-right"
         />
       </div>
     </Motion>

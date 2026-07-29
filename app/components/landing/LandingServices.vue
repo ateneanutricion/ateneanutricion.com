@@ -56,7 +56,7 @@ const services: Service[] = [
           variant="link"
           color="neutral"
           class="mt-6"
-          trailing-icon="i-ph:arrow-right"
+          trailing-icon="i-lucide:arrow-right"
         />
       </Motion>
     </UPageGrid>
