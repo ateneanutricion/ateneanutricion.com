@@ -47,7 +47,7 @@ function scrollMotion(delay: number = 0) {
     <template #links>
       <UButton
         :label="t('cta_primary')"
-        icon="i-ph:whatsapp-logo"
+        icon="i-simple-icons:whatsapp"
         size="xl"
         color="primary"
         target="_blank"

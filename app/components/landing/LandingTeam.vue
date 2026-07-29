@@ -3,7 +3,7 @@ const { t } = useI18n({ useScope: 'local' })
 </script>
 
 <template>
-  <LandingSection
+  <AppSection
     :headline="t('eyebrow')"
     :title="t('title')"
     :description="t('description')"
@@ -34,7 +34,7 @@ const { t } = useI18n({ useScope: 'local' })
         />
       </div>
     </Motion>
-  </LandingSection>
+  </AppSection>
 </template>
 
 <i18n lang="yaml">

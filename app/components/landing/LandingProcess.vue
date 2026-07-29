@@ -32,7 +32,7 @@ const steps: Step[] = [
 </script>
 
 <template>
-  <LandingSection
+  <AppSection
     :headline="t('eyebrow')"
     :title="t('title')"
     class="bg-neutral-100 dark:bg-neutral-950"
@@ -58,7 +58,7 @@ const steps: Step[] = [
         </p>
       </Motion>
     </UPageGrid>
-  </LandingSection>
+  </AppSection>
 </template>
 
 <i18n lang="yaml">

@@ -27,7 +27,7 @@ const services: Service[] = [
 </script>
 
 <template>
-  <LandingSection
+  <AppSection
     :headline="t('eyebrow')"
     :title="t('title')"
     #default="{ staggerMotion }"
@@ -60,7 +60,7 @@ const services: Service[] = [
         />
       </Motion>
     </UPageGrid>
-  </LandingSection>
+  </AppSection>
 </template>
 
 <i18n lang="yaml">

@@ -37,7 +37,7 @@ const areas: Area[] = [
 </script>
 
 <template>
-  <LandingSection
+  <AppSection
     id="psiconutricion"
     :headline="t('eyebrow')"
     :title="t('title')"
@@ -66,7 +66,7 @@ const areas: Area[] = [
         </p>
       </Motion>
     </UPageGrid>
-  </LandingSection>
+  </AppSection>
 </template>
 
 <i18n lang="yaml">
