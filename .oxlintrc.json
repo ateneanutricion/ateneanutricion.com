@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["unicorn", "typescript", "oxc", "vue"],
+  "options": { "typeAware": true },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "ignorePatterns": [".output/**", ".nuxt/**", ".cache/**", "dist/**", "node_modules/**"],
+  "rules": {
+    "no-console": "warn",
+    "typescript/consistent-type-imports": "error"
+  }
+}

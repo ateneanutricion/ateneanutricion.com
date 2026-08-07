@@ -1,71 +1,39 @@
 export default defineNuxtConfig({
+  compatibilityDate: '2026-06-16',
   devtools: { enabled: true },
-  experimental: { typedPages: true },
-  app: {
-    head: {
-      htmlAttrs: { lang: 'es' },
-      meta: [
-        { name: 'theme-color', content: '#fff' },
-        { name: 'application-name', content: 'Atenea' },
-        { name: 'apple-mobile-web-app-title', content: 'Atenea' },
-        { name: 'apple-mobile-web-app-capable', content: 'yes' },
-        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
-      ],
-      link: [
-        {
-          rel: 'apple-touch-icon',
-          sizes: '180x180',
-          href: '/apple-touch-icon.png',
-        },
-        {
-          rel: 'apple-touch-icon-precomposed',
-          href: '/apple-touch-icon-precomposed.png',
-        },
-        {
-          rel: 'icon',
-          type: 'image/png',
-          sizes: '32x32',
-          href: '/favicon-32x32.png',
-        },
-        {
-          rel: 'icon',
-          type: 'image/png',
-          sizes: '16x16',
-          href: '/favicon-16x16.png',
-        },
-        { rel: 'mask-icon', color: '#5BBAD5', href: '/safari-pinned-tab.svg' },
-        { rel: 'manifest', href: '/site.webmanifest' },
-        // { rel: 'apple-touch-startup-image', href: 'img/loading.png' },
-      ],
-    },
+  experimental: {
+    typedPages: true,
+    viteEnvironmentApi: true,
+    normalizePageNames: true,
+    watcher: 'builder',
   },
-  image: {
-    dir: 'assets/images',
-    quality: 85,
-    format: ['webp'],
-    presets: {
-      avatar: {
-        modifiers: {
-          format: 'webp',
-          fit: 'contain',
-          background: 'transparent',
-          quality: 70,
-          width: 60,
-          height: 60,
-        },
-      },
-      hero: {
-        modifiers: {
-          format: 'webp',
-          fit: 'contain',
-          background: 'transparent',
-          quality: 85,
-          width: 480,
-          height: 480,
+  routeRules: {
+    '/': { prerender: true },
+    '/nutricion': { prerender: true },
+  },
+  modules: ['@nuxt/ui', '@nuxtjs/i18n', '@vueuse/nuxt', 'motion-v/nuxt'],
+  css: ['~/assets/css/main.css'],
+  icon: { clientBundle: { scan: true } },
+  i18n: {
+    defaultLocale: 'es',
+    strategy: 'no_prefix',
+    baseUrl: 'https://ateneanutricion.com',
+    locales: [
+      { code: 'es', name: 'Español', language: 'es-MX' },
+      { code: 'en', name: 'English', language: 'en' },
+    ],
+  },
+  vite: { css: { transformer: 'lightningcss' } },
+  nitro: {
+    cloudflare: {
+      wrangler: {
+        name: 'ateneanutricion',
+        observability: {
+          logs: { enabled: true, invocation_logs: true },
+          // @ts-expect-error - traces is not yet in the types:
+          traces: { enabled: true },
         },
       },
     },
   },
-  modules: ['@unocss/nuxt', '@vueuse/nuxt', '@nuxt/image'],
-  css: ['@unocss/reset/tailwind.css'],
 })
