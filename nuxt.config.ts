@@ -17,16 +17,13 @@ export default defineNuxtConfig({
   i18n: {
     defaultLocale: 'es',
     strategy: 'no_prefix',
-    detectBrowserLanguage: false,
+    baseUrl: 'https://ateneanutricion.com',
     locales: [
-      { code: 'es', name: 'Español', language: 'es-419' },
+      { code: 'es', name: 'Español', language: 'es-MX' },
       { code: 'en', name: 'English', language: 'en' },
     ],
-    baseUrl: 'https://ateneanutricion.com',
   },
-  vite: {
-    css: { transformer: 'lightningcss' },
-  },
+  vite: { css: { transformer: 'lightningcss' } },
   nitro: {
     cloudflare: {
       wrangler: {
